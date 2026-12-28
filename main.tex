@@ -1,0 +1,776 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=157mm,textheight=239mm,centering,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Damped wave essential spectral gaps beyond the topological pressure line on negatively curved surfaces},pdfauthor={Qian Peng and Peiwei Wu}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dv}{\,\mathrm d\mathrm{vol}_g}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{P_{\mathrm{top}}}
+\newcommand{\gap}{\gamma_{\mathrm{ess}}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\refdoi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\title{\bfseries\Large Damped wave essential spectral gaps beyond the topological pressure line on negatively curved surfaces}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On every fixed smooth closed strictly negatively curved surface we prove a strict improvement of the topological pressure bound for the essential spectral gap of the wave equation with smooth damping \(2a\partial_t\), \(a\ge0\). Write \(q\) for the balanced unstable expansion rate, \(q_-\) for its least invariant mean and \(P=\pr(-a-q/2)\) for the pressure on the full unit cotangent bundle. We obtain \(\gap\ge -P+q_-b_0>-P\) for some \(b_0>0\) depending on the metric and damping. This includes \(P<0\) when geometric control fails. For each \(0<d<-P+q_-b_0\), removal of finitely many generalized modes gives energy decay \(O(e^{-2dt})\) for \(H^{3/2}\times H^{1/2}\) data. We factor a time average of the damped propagator through long geodesic segments. The Gibbs measure controls each endpoint direction separately. At the junction of two segments, transverse stationary phase produces a mixed angular derivative that forces cancellation on successive scales.
+\end{abstract}
+
+\section{The pressure line for damped waves}\label{intro}
+
+A closed geodesic on which the damping vanishes prevents uniform exponential decay in the energy norm. It need not produce eigenfrequencies close to the real axis. On a negatively curved surface the pressure bound measures a competition between the number of long rays, their transverse expansion and their accumulated damping. We ask whether the high frequencies can approach the line obtained by adding the absolute contributions of these rays.
+
+Let \((M,g)\) be a smooth connected closed surface of curvature
+\(-K_0^2\le K\le-k^2<0\). With \(\Delta=\Delta_g\le0\) and real \(a\in C^\infty(M)\), use the conventions
+\begin{equation}\label{pencil}
+ u_{tt}-\Delta u+2a u_t=0,\qquad u=e^{-\ii\tau t}v,\qquad
+ D(\tau)=-\Delta-\tau^2-2\ii\tau a .
+\end{equation}
+The frequencies are the \(\tau\in\C\) for which \(D(\tau)\) has a nonzero kernel. Set
+\[
+ \gap=\sup\{d\in\R:\text{only finitely many frequencies satisfy }\Ima\tau>-d\}.
+\]
+Identify \(S^*M\) with the unit tangent bundle, write \(g^t\) for the unit-speed geodesic flow, \(Z\) for its generator and \(\pi\) for the base projection. We also write \(a\) for \(a\circ\pi\). The unstable and stable scalar Riccati solutions \(r^u>0>r^s\) are logarithmic derivatives of the corresponding normal Jacobi fields. Put
+\begin{equation}\label{pressure}
+\begin{gathered}
+ q=(r^u-r^s)/2,\qquad q_-=\inf_\mu\mu(q),\qquad q_+=\sup_\mu\mu(q),\\
+ F=-a-q/2,\qquad P=\pr(F)=\sup_\mu\{h_\mu(g^1)+\mu(F)\}.
+\end{gathered}
+\end{equation}
+Here and below \(\mu\) ranges over flow-invariant probabilities and entropy uses natural logarithms. Comparison gives \(k\le q_-\le q_+\le K_0\).
+Subtracting \(Zr+r^2+K=0\) for the two slopes gives
+\begin{equation}\label{balance}
+ Z\log(r^u-r^s)=-(r^u+r^s),\qquad
+ q=r^u+\tfrac12 Z\log(r^u-r^s).
+\end{equation}
+Thus \(q\) gives the same pressure as the unstable logarithmic expansion rate in the horizontal norm. Changing the norm adds another coboundary. The advantage of \(q\) is its invariance under velocity reversal, which interchanges \(r^u\) with \(-r^s\). The potential for the time-one map is obtained by integrating \(F\) over a unit of flow time. Averaging a time-one invariant probability over that unit preserves its entropy and gives the flow variational formula in \eqref{pressure}.
+
+\begin{theorem}[Strict pressure bound]\label{main}
+For every such fixed surface and every smooth \(a\ge0\), there is a constant \(b_0=b_0(M,g,a)>0\) such that, without any geometric control assumption,
+\begin{equation}\label{gap}
+ \gap\ \ge\ -\pr(-a-q/2)+q_-b_0\ >\ -\pr(-a-q/2).
+\end{equation}
+More precisely, put \(d_*=-P+q_-b_0\). For each bounded closed interval of \(\gamma=-\Ima\tau\) with upper endpoint \(G<d_*\), there are \(C,R,\eta>0\) such that for \(|\Rea\tau|\ge R\) the inverse exists and
+\begin{equation}\label{res}
+ \norm{D(\tau)^{-1}}_{L^2\to L^2}\le C|\Rea\tau|^{-1/2-\eta}.
+\end{equation}
+The strip and gap assertions also hold for smooth real \(a\) of either sign.
+\end{theorem}
+
+In particular one may increase the coefficient of the unstable expansion in the pressure. For \(0<\eps<q_-b_0/q_+\), the variational formula gives
+\[
+ \gap>-\pr\big(-a-(1/2+\eps)q\big)\ge -P+\eps q_- .
+\]
+The constants concern a single metric and a single damping function. We make no uniformity assertion as either varies.
+
+Use the energy spaces and generator
+\[
+ \E^s=(H^{1+s}(M)/\C)\oplus H^s(M),\qquad
+ \E=\E^0,\qquad \G(u,v)=(v,\Delta u-2av).
+\]
+The quotient removes constant displacements. We use the energy
+\[
+ E(u,v)=\tfrac12\norm{(u,v)}_{\E}^2
+       =\tfrac12\big(\norm{\nabla u}_2^2+\norm{v}_2^2\big).
+\]
+
+\begin{cor}[Energy after spectral projection]\label{energy}
+Let \(a\ge0\), \(a\not\equiv0\). Given \(0<d<d_*\), choose \(d\le d'<d_*\) with \(\Rea z=-d'\) disjoint from the spectrum of \(\G\). The sum \(\mathcal P_{d'}\) of its Riesz projections to the right of this line has finite rank, and
+\begin{equation}\label{decay}
+ E\big(e^{t\G}(1-\mathcal P_{d'})U\big)
+       \le C_{d'}e^{-2dt}\norm{U}_{\E^{1/2}}^2,\qquad t\ge0 .
+\end{equation}
+In particular \(d'=d\) is allowed whenever the line is free of spectrum.
+\end{cor}
+
+The omitted term is a finite sum of exponential modes with possible Jordan polynomials. For a disconnected closed surface use the quotient by locally constant displacements and work componentwise. The full pressure is the maximum of the component pressures. Taking the minima of \(q_-\) and of \(b_0\) gives \eqref{gap}. Positive decay on every component requires nonzero damping on each.
+
+\subsection{What the comparison measures}
+
+Schenck \cite[Theorem~1]{Sch} showed that for \(P<0\) and \(0<\eps<-P\) all sufficiently high frequencies satisfy \(\Ima\tau\le P+\eps\). In his time-one formulation the unstable term is one half of the logarithm of the backward unstable Jacobian, so \eqref{balance} identifies the threshold exactly. Jin \cite[Theorems~1.1 and 1.2]{Jin} proved a positive gap and exponential stabilization with regularity loss on compact hyperbolic surfaces. Dyatlov, Jin and Nonnenmacher \cite[Theorem~6]{DJN} proved exponential stabilization for every positive Sobolev loss on closed Anosov surfaces with nontrivial nonnegative damping. Testing their estimate on individual modes gives \(\gap>0\).
+
+For \(P>0\), dissipativity alone puts the gap above \(-P\). At \(P=0\), positivity already gives strictness for nontrivial damping. The comparison in \eqref{gap} matters when \(P<0\), where a positive strip of unspecified width need not reach \(-P\). In particular for nontrivial nonnegative damping we obtain
+\(\gap>\max(0,-P)\). The rate in \eqref{decay} addresses the part of the spectrum beyond a finite set. Geometric control means that every unit-speed geodesic meets \(\{a>0\}\) within a common finite time. When it fails, no positive uniform exponential rate is available with the energy alone on the right \cite{RT}. Indeed for any fixed time, wave packets on an undamped ray retain asymptotically all their energy by fixed-time geometric optics. Such packets are weakly null in \(\E\), so a fixed finite-rank projection does not remove the obstruction.
+
+\subsection{A family without geometric control}\label{example}
+
+Take a closed surface of curvature \(-1\), so that \(q=1\). Choose a finite collection of closed geodesics whose union of traces \(\Sigma\) meets every complete geodesic transversely somewhere. To see that this is possible, start with a short arc transverse to the geodesic of a given unit vector. A nearby arc of a closed geodesic still crosses it, by density of periodic vectors for the geodesic flow \cite{KH}. This crossing persists for an open set of initial vectors. Compactness gives the finite collection.
+
+Choose \(0\le a_0\le1\) smooth with zero set \(\Sigma\) and maximum one, for example by summing nonnegative bumps covering its complement with coefficients decreasing sufficiently fast in every smooth norm. Set \(a=Aa_0\), \(A>0\). Geometric control fails. The maximal invariant subset \(K_a\) of \(\{a=0\}\) consists of the chosen periodic orbits in both orientations. Locally the traces comprise finitely many arcs. A geodesic contained in them shares an interval with one arc and hence agrees with its continuation. On the full bundle,
+\[
+ P(A)=\sup_\mu\{h_\mu(g^1)-1/2-A\mu(a_0)\}\ \downarrow\ -1/2
+                         \quad\text{as }A\longrightarrow\infty.
+\]
+Indeed a periodic measure gives the lower bound. Equilibrium measures have \(\mu(a_0)\le1/A\) since \(h_\mu(g^1)\le1\). Every limit is supported on \(K_a\), hence has entropy zero. Upper semicontinuity of entropy for the time-one map \cite{Bow} proves the limit. Equality at a finite \(A\) would make a periodic measure an equilibrium state, contrary to uniqueness and full support for a H\"older potential \cite{BR}. This supplies examples with \(P<0\) and no geometric control.
+
+The pressure restricted to \(K_a\) is always \(-1/2\). For \(0<A<1/2\), however, every frequency of nonzero real part has \(-\Ima\tau\le A\), by pairing \eqref{pencil} with \(v\). There are infinitely many such frequencies by the damped Weyl law \cite{Sj}. Substituting the restricted pressure in \eqref{gap} would give a false conclusion.
+
+\subsection{Why the damping stays in the propagation}
+
+Our earlier work on closed Anosov surfaces \cite{PW1} concerns entropy for Laplace quasimodes at logarithmic width. A damped mode need not have that width. In fact, write \(\tau=h^{-1}-\ii\gamma\), normalize \(\norm v_2=1\) and put \(V_v=\int_M(a-\gamma)^2|v|^2\dv\). The imaginary part gives \(\gamma=\int_M a|v|^2\dv\), and
+\begin{equation}\label{variance}
+\begin{aligned}
+ (-h^2\Delta-1)v&=\big(2\ii h(a-\gamma)+h^2(2\gamma a-\gamma^2)\big)v,\\
+ \norm{(-h^2\Delta-1)v}_2^2&=4h^2(1+h^2\gamma^2)V_v+h^4\gamma^4 .
+\end{aligned}
+\end{equation}
+In the family just constructed, \(V_v\) is bounded below by a positive constant at high frequency for each fixed \(A>0\). Otherwise a subsequence with \(V_v\to0\) would have \(\gamma\to\gamma_*>0\) by \cite{DJN}. Equation \eqref{variance} would give an \(o(h)\) residual. Elliptic localization and the semiclassical commutator identity \cite{Zwo} then give an invariant probability on \(S^*M\) supported on \(\{a=\gamma_*\}\). Its support contains a complete orbit, whereas every complete orbit meets \(\Sigma\).
+
+Our work on prevalent metrics in all dimensions \cite{PW2} retains the damping in propagation and averages over variations of the metric. Here the metric stays fixed. We give the required propagation and cancellation estimates below, independently of both preprints.
+
+\subsection{Two consecutive segments}\label{strategy}
+
+At time \(T=C_0\log(1/h)\) the sum of absolute kernel bounds costs
+\(h^{-1/2}e^{(P+\gamma)T}\) up to logarithms. At \(\gamma=-P\) this still grows. We keep a whole geodesic segment as an index in a Hilbert space. Its two endpoint directions may be strongly correlated. At the junction of two segments we can use one direction from each of two different indices, for which separate marginal bounds suffice.
+
+More precisely, the time average factors, up to a small error, as \(B D_0 A\). The diagonal \(D_0\) bears the preceding cost. The integral in \(AB\) gives \(h^{1/2}\) by transverse stationary phase. A four-point phase difference gives another \(h^{b_0}\) by a weighted form of the multiscale argument of Dyatlov and Jin \cite{DJ}. Hence \(D_0 AB\) is small for \(C_0(P+\gamma)<b_0\). The factorization requires \(C_0>1/q_-\), which explains the coefficient \(q_-\) in \eqref{gap}. We first prove the angular estimate, then construct the segment weights and kernels, and finally control the two exterior factors needed for the energy bound.
+
+There is a related use of angular cancellation in scattering. For infinite-area convex cocompact hyperbolic surfaces, Bourgain and Dyatlov \cite{BD} proved a positive essential resonance gap without the pressure condition. Dyatlov and Jin \cite[Theorem~2]{DJ} obtained a gain over the pressure line. Backus, Leng and Tao \cite[Theorem~1.6]{BLT} proved a quantitative pressure improvement for convex cocompact hyperbolic manifolds with Zariski-dense fundamental group. These results concern the open scattering problem. Our estimates below concern the damped pencil on the closed surface.
+
+\section{Cancellation for weighted directions}\label{angular}
+
+We use only full-support doubling measures on circles. This permits a subdivision into equal arcs even when the masses of adjacent branches differ substantially. Later, discrete lists of geodesics will take the place of the two continuous measures.
+
+\begin{lemma}[Angular estimate]\label{anglelemma}
+Let \(\mu,\nu\) be finite full-support measures on circles, each doubling at small radii. Use angle coordinates on a rectangle, with a small enlargement on which the real phase \(\Phi\) has rectangular differences
+\[
+ \delta\Phi=\Phi(x,y)-\Phi(x',y)-\Phi(x,y')+\Phi(x',y')
+\]
+satisfying
+\begin{equation}\label{cross}
+ m|x-x'||y-y'|\le|\delta\Phi|\le H|x-x'||y-y'|,\qquad 0<m\le H .
+\end{equation}
+If \(a_1\) is bounded and Lipschitz in \(x\) uniformly in \(y\) on the enlargement, then, restricting both variables to the original rectangle,
+\begin{equation}\label{angbound}
+ \left\|\int e^{\ii\Phi(x,y)/h}a_1(x,y)f(y)\dd\nu(y)\right\|_{L^2(\mu)}
+ \le C h^b \sup_y\norm{a_1(\cdot,y)}_{\mathrm{Lip}}\norm f_{L^2(\nu)}
+\end{equation}
+for some \(b>0\). The Lipschitz norm includes the supremum.
+
+Either measure may be replaced by weighted labels \(e\) with coordinates \(x_e\) and masses \(w_e\), allowing coincidences, provided that there are probability measures \(\sigma_e\) with
+\begin{equation}\label{spread}
+ \operatorname{supp}\sigma_e\subset B(x_e,\rho_h),\qquad
+ \rho_h=o(h),\qquad \sum_e w_e\sigma_e\le C\mu
+\end{equation}
+on that side, and likewise for \(\nu\) on the other side. The phase and amplitude are evaluated at the exact label coordinates. The exponent is unchanged.
+\end{lemma}
+
+\begin{proof}
+Partition each circle into equal half-open arcs of small length \(r_0\), then divide each arc into \(B\) equal children down to level \(N\). The lengths are \(r_i=r_0B^{-i}\). Fix \(d_0=1/2\). For \(B\ge8\) the first and last children are separated by more than \(d_0r_i\). Each has conditional probability at least \(p>0\), uniformly over all parents and levels, by comparing an interior ball of radius \(r_i/(4B)\) to the ball of radius \(2r_i\) about its center. Choose \(p\le1/2\) common to both measures. We allow diameters up to \(4r_i\) and separation at least \(d_0r_i\) in the argument, to accommodate \eqref{spread}.
+
+Take the constants in the following order, choosing \(p\) after the integer \(B\),
+\begin{equation}\label{constants}
+\begin{aligned}
+ \ell&=m d_0^2,\quad K_1=16(1+H),\quad w=\frac1{32(1+H)},\\
+ B&\ge\max(8,1024K_1/\ell),\qquad
+ \eps_0=\frac p4\left(\frac{\ell w}{512 B}\right)^2 .
+\end{aligned}
+\end{equation}
+Let \(N\) be the least positive integer with \(\omega=r_0^2 B^{1-N}/h\le w\). For small \(h\),
+\begin{equation}\label{scales}
+ w/B<\omega\le w,\qquad r_i r_{N-1-i}=h\omega,\qquad r_N\asymp h .
+\end{equation}
+Work with one pair of top cells, normalizing their masses to one. Choose \(r_0\) small enough that each top cell meeting the desired rectangle lies in the enlargement. Restriction at the end is contractive.
+
+For a \(y\)-cell \(J\) of length parameter \(s\), fix \(y_J\in J\) and define
+\[
+ H_J(x)=\EE_{y\mid J}
+     e^{\ii(\Phi(x,y)-\Phi(x,y_J))/h}a_1(x,y)f(y),\qquad
+ E(I,J)=\max\left(\sup_I |H_J|,\frac h{K_1s}\lip_I H_J\right).
+\]
+Here \(\EE\) denotes conditional averaging and \(\lip_I\) the Lipschitz seminorm. For \(I,J\) at levels \(i,N-1-i\) write \(r=r_i\), so \(rs/h=\omega\). Let \(I_l,J_j\) be their children with conditional probabilities \(u_l,p_j\). We prove
+\begin{equation}\label{step}
+ \sum_l u_l E(I_l,J)^2\le (1-p\eps_0)\sum_j p_j E(I,J_j)^2 .
+\end{equation}
+By homogeneity assume \(\sum p_j E_j^2=1\), where \(E_j=E(I,J_j)\). The zero case is immediate. Write
+\[
+ G_j(x)=e^{\ii(\Phi(x,y_{J_j})-\Phi(x,y_J))/h}H_{J_j}(x),
+ \qquad H_J=\sum_j p_j G_j .
+\]
+The supremum is at most \(\sum p_j E_j\le1\). By \eqref{cross} the scaled Lipschitz seminorm on \(I\) is at most \(4H/K_1+1/B\le1/2\).
+
+If both separated \(I_l\)'s had supremum greater than \(1-\eps_0\), choose one such point \(x_a\) in each, \(a=0,1\), and let \(v_a=H_J(x_a)/|H_J(x_a)|\). Expanding squares gives
+\[
+ \sum_j p_j|G_j(x_a)-v_a|^2\le2\eps_0,\qquad
+ \sum_j p_j(E_j-1)^2\le2\eps_0 .
+\]
+On either distinguished \(J_j\) both individual errors are at most
+\((2\eps_0/p)^{1/2}\le\ell\omega/512\), and \(E_j\le2\). The variation of \(H_{J_j}\) between the two points is at most \(8K_1\omega/B\). Thus \(v_1\) differs from \(v_0\) times the ratio of the two exponential factors in \(G_j\) by at most \(2\ell\omega/512+8K_1\omega/B\). Comparing these ratios for the two distinguished children gives
+\[
+ |1-e^{\ii\delta\Phi/h}|\le 4\ell\omega/512+16K_1\omega/B
+                         <\ell\omega/2.
+\]
+But \(\ell\omega\le|\delta\Phi|/h\le16H\omega\le1\) by \eqref{cross}, a contradiction. One distinguished \(I_l\) therefore has envelope at most \(1-\eps_0\). Its mass is at least \(p\), proving \eqref{step}.
+
+Multiply \eqref{step} by \(\mu(I)\nu(J)\) and sum. The sums telescope from levels \((0,N)\) to \((N,0)\). At the start, \eqref{cross} and \(r_N\asymp h\) bound the envelope by
+\(C\sup_y\norm{a_1(\cdot,y)}_{\mathrm{Lip}}(\EE_{y\mid J}|f|^2)^{1/2}\).
+At the end the supremum controls the output, since removing the reference phase preserves its modulus. Restoring the masses and summing over the fixed top cells gives \eqref{angbound} with
+\begin{equation}\label{treepower}
+ b=\frac{-\log(1-p\eps_0)}{2\log B}>0
+\end{equation}
+from the factor \((1-p\eps_0)^{N/2}\).
+
+For \eqref{spread} take disjoint copies of \(w_e\sigma_e\) and add one copy of the residual measure \(C\mu-\sum w_e\sigma_e\). Pull back all arc partitions using the original continuous coordinates. Their masses are those of \(C\mu\). On copy \(e\) use \(x_e\) as the coordinate for the kernel, retaining the original coordinate on the residual copy. Since \(r_N\asymp h\), the changed diameters and separations satisfy the stated bounds for small \(h\). The seminorm in the proof uses distances of the changed coordinates. At equal coordinates the functions \(H_J\) agree. Input vectors extend isometrically as constants on the respective copies and zero on the residual copy. Output on each true copy is constant, and restriction to them decreases the norm. This proves the labeled assertion, including arbitrary subsequent restrictions of the label lists.
+\end{proof}
+
+We record an additional consequence for the exterior factors of the resolvent. With common parameters for any fixed finite family of measures and phase rectangles, put
+\begin{equation}\label{exponents}
+ \alpha=\frac{-\log(1-p)}{\log B},\qquad b_0=\min\{b,\alpha/1000\}.
+\end{equation}
+Then \(0<\alpha\le1\) and
+\begin{equation}\label{mass}
+ \mu(B(x,t))\le C t^\alpha,\qquad
+ \sum_{x_e\in B(x,t)} w_e\le C(t+\rho_h)^\alpha .
+\end{equation}
+Indeed each child carries at most \(1-p\) of its parent's mass. For \(r_{i+1}<t\le r_i\) an angular ball meets at most four level-\(i\) arcs. Apply the subdivision to any needed depth, then use the domination in \eqref{spread} for the second bound. The latter argument works for any spreading radius, without comparison to \(h\).
+
+\section{Estimates with both endpoints prescribed}\label{geometry}
+
+Work on the simply connected Riemannian cover \(\widetilde M\). All estimates are uniform under deck transformations. We use the Cartan--Hadamard theorem, Jacobi comparison and the Anosov splitting for the negatively curved geodesic flow \cite{KH,Pet}. For \(R=d(x,y)>0\) let \(c\) be the unit-speed segment from \(x\) to \(y\) with initial vector \(\theta\). The polar volume factor \(j_x(t,\theta)\) solves
+\[
+ j''+K(c(t))j=0,\qquad j(0)=0,\quad j'(0)=1 .
+\]
+Write \(j(x,y)=j_x(R,\theta)\), symmetric by the Wronskian identity, and \(I_a(x,y)=\int_0^R a(c(s))\dd s\). Constants in polynomial bounds may depend on the order of differentiation.
+
+\begin{lemma}\label{jacobi}
+For \(R\ge1\) and \(0<\kappa<q_-\),
+\begin{equation}\label{jgrowth}
+ j(x,y)\asymp \exp\left(\int_0^R r^u(g^s\theta)\dd s\right)
+ \asymp \exp\left(\int_0^R q(g^s\theta)\dd s\right)
+ \ge c_\kappa e^{\kappa R}.
+\end{equation}
+Moving the endpoints bounded distances changes \(\log j\) and \(I_a\) by bounded amounts for long segments. On \(R\ge r_*>0\), all positive-order endpoint derivatives of \(R,\log j,I_a\) and of the point \(c(vR)\), \(0\le v\le1\), are polynomially bounded in \(1+R\). Derivatives of the point are taken covariantly or in uniform local charts.
+\end{lemma}
+
+\begin{proof}
+With \(u(t)=\exp\int_0^t r^u(g^s\theta)\dd s\), reduction of order gives \(j_x(t,\theta)=u(t)\int_0^t u(s)^{-2}\dd s\). Use \(k\le r^u\le K_0\) and \eqref{balance}. If arbitrarily long orbit segments had mean of \(q\) at most \(\kappa\), a weak limit of their empirical probabilities on the compact quotient would be invariant and have mean at most \(\kappa\). This proves the lower bound, after changing the constant for bounded times.
+
+Fix one end as pole and move the other along a path of bounded length. Its angular speed at the pole is at most its speed divided by \(j(R)\). At a common radius \(s\le R\) the displacement per unit endpoint motion is bounded by
+\(j(s)/j(R)\le e^{-k(R-s)}\). For \(s\ge1\) the same holds up to a constant for directions, since \(j'/j\le K_0\coth(K_0s)\). On \(s\le1\) use bounded Jacobi fields and their derivatives on fixed intervals. Discarding a bounded terminal interval allows for the varying lengths. Integrating the resulting H\"older differences for \(q\) and \(a\), and using \eqref{jgrowth}, gives the bounded changes. Symmetry allows the two ends to be moved successively.
+
+For derivative bounds, parametrize the segment by \(v\in[0,1]\). The first variation solves a Jacobi equation with prescribed endpoint values. In a parallel frame its operator is \(\partial_v^2-A(v)\) with \(0\le A(v)\le C R^2\). If \(Y''-AY=f\), comparison of \((|Y|^2+\delta^2)^{1/2}\) with a scalar parabola and passage to \(\delta=0\) give
+\[
+ \norm{Y}_\infty\le\max(|Y(0)|,|Y(1)|)+\tfrac18\norm f_\infty .
+\]
+The equation bounds \(Y''\) and integration then bounds \(Y'\). On commuting further parameter derivatives through the geodesic equation, the highest variation has the same left side. Indeed the commutator is
+\([\nabla_\xi,\nabla_v]=\mathrm{Rm}(\partial_\xi c,\partial_v c)\)
+on vector fields along the family. The other terms contain curvature derivatives, velocities and lower variations with at most one \(v\)-derivative, after using their equations for second derivatives. All curvature derivatives are bounded on the cover. The boundary data are bounded in the endpoint charts. Induction gives polynomial bounds, including fixed \(v\)-derivatives by the equations. Recover \(R\) from the initial speed and differentiate the fixed-interval integral for \(I_a\).
+
+Finally, for \(s_0\in(0,r_*)\) fixed,
+\[
+ \log j(x,y)=\log j(x,c(s_0))+
+       \int_{s_0}^{R}(\Delta_z d(x,z))\big|_{z=c(s)}\dd s .
+\]
+The initial term is controlled on the compact range of radii modulo the deck action. Parametrize the remaining interval by fixed fractions and apply the distance estimates with two extra derivatives. This avoids estimating high derivatives of an exponentially large Jacobi field directly.
+\end{proof}
+
+\subsection{Separation of the length phase}
+
+Normalize the Busemann function by
+\[
+ B_{o,\theta}(z)=\lim_{s\to\infty}\big(d(z,\exp_o(s\theta))-s\big).
+\]
+For two poles \(o,o'\) distance \(R\) apart, let \(\theta,\theta'\) point from each to the other. In fixed small balls about the poles,
+\begin{equation}\label{split}
+ d(z,z')=R+B_{o,\theta}(z)+B_{o',\theta'}(z')+E_R(z,z'),
+ \qquad \norm{E_R}_{C^j}\le C_{j,\kappa'}e^{-\kappa'R}
+\end{equation}
+for every fixed \(j\) and \(0<\kappa'<q_-\). Here the poles and directions stay fixed under differentiation.
+
+Indeed moving the remote endpoint changes the direction at the near endpoint by \(O(e^{-\kappa R})\) for any \(\kappa<q_-\), by \eqref{jgrowth}. The derivative in \(s\) of the expression defining \(B\) is a cosine minus one, of size \(O(e^{-2\kappa s})\) by applying the angle estimate at the remote pole. This controls both single-end errors. The cross difference
+\(d(z,z')-d(z,o')-d(o,z')+R\)
+is \(O(e^{-\kappa R})\) by integrating the change in the distance gradient. This proves the supremum estimate.
+
+To justify differentiation, telescope the defining functions at successive integer radii on slightly enlarged balls. Their differences decay exponentially in supremum norm and have polynomial bounds in every higher spatial norm by Lemma~\ref{jacobi}. Interior interpolation gives summable bounds in every fixed \(C^j\), so the Busemann functions have uniform spatial jets. Apply the same interpolation to \(E_R\), using a derivative order \(n>j/(1-\kappa'/\kappa)\) for \(\kappa'<\kappa<q_-\). This proves \eqref{split}. Hessian comparison gives
+\begin{equation}\label{hess}
+ |\nabla B|=1,\quad \nabla B(o)=-\theta,\quad
+ k(g-\mathrm dB\otimes\mathrm dB)\le\nabla^2 B
+          \le K_0(g-\mathrm dB\otimes\mathrm dB).
+\end{equation}
+
+\subsection{Angular regularity}\label{regularity}
+
+We need a continuous first angular derivative of \(\nabla B\) and a uniform angular Lipschitz bound for \(\nabla^2 B\). We give the surface argument since a bound on all angular derivatives would be much stronger.
+
+For \(v\in S^*M\), solve the scalar Riccati equation backwards with terminal value \(-k\) at time \(N\), writing \(r_N(t,v)\) for the solution. It lies in \([-K_0,-k]\) and subtraction of the equations shows that
+\[
+ |r_N(t,v)-r^s(g^t v)|\le 2K_0e^{-2k(N-t)} .
+\]
+Differentiating the terminal problem gives
+\[
+ \mathrm d_v r_N(0,v)=
+ \int_0^N \exp\left(2\int_0^s r_N(t,v)\dd t\right)
+               \mathrm d_v[K(\pi g^s v)]\dd s .
+\]
+The norm of \(\mathrm d g^s\) is bounded by \(C\exp\int_0^s r^u(g^t v)\dd t\) for \(s\ge0\), by resolving variations in the stable, unstable and flow directions. These directions are uniformly transverse and their horizontal and graph norms are equivalent on each Jacobi line. The integral of \(r^u+r^s\) is uniformly bounded by \eqref{balance}. Replacing \(r_N\) in the exponent by \(r^s\) costs a bounded factor. Hence the integrand is \(O(e^{-ks})\), and converges uniformly on bounded intervals. Uniform convergence of the differentials proves \(r^s\in C^1\).
+
+For \(V=-\nabla B_{o,\theta}\) the sphere limit gives
+\(\nabla^2B=-r^s(z,V)(g-\mathrm dB\otimes\mathrm dB)\).
+Indeed the negative transverse curvature of a sphere along a ray towards its center solves the Riccati equation. One unit before arrival it is bounded and at most \(-k\) by comparison, so the same backward contraction applies. Along any short base path from \(o\),
+\[
+ \nabla_t V=r^s(z,V)\big(\dot z-\langle\dot z,V\rangle V\big),
+ \qquad V(o)=\theta .
+\]
+First-order dependence for this \(C^1\) differential equation proves joint continuity of the first angular derivative in the centers, angles and spatial variables. The Hessian formula proves the required Lipschitz bound. Integrating the gradient from the center gives the corresponding angular derivative of \(B\). All arguments are local in the choice of frame and require no orientability assumption.
+
+\section{Gibbs measures on the direction circles}\label{directions}
+
+Choose finitely many small balls on \(M\) and lifts with centers \(o_i\). An oriented segment label \(e=(i,j,\lambda)\) uses a deck transformation \(\lambda\) and satisfies
+\[
+ R_e=d(o_i,\lambda o_j),\qquad |R_e-T|\le D
+\]
+for a fixed window width \(D\). Let \(\theta_e\) point from \(o_i\) to \(\lambda o_j\) and \(\vartheta_e\) from \(o_j\) to \(\lambda^{-1}o_i\). Give the label mass
+\begin{equation}\label{weights}
+ w_e=\exp\left(\int_0^{R_e} F(g^s\theta_e)\dd s-P R_e\right).
+\end{equation}
+Potentials on lifted rays are evaluated after projection to \(M\).
+
+\begin{prop}\label{marginal}
+The masses sum to \(O(1)\) uniformly in \(T\ge1\). At each center \(o\) there is a full-support doubling measure \(\mu_o\) on its direction circle. Each of the two lists of directions at that center admits probabilities as in \eqref{spread}, with domination constant independent of \(T\) and radius \(O_\kappa(e^{-\kappa T})\) for every \(\kappa<q_-\), \(\kappa>0\).
+\end{prop}
+
+\begin{proof}
+The geodesic flow is transitive Anosov and \(F\) is H\"older. Bowen and Ruelle \cite[Theorem~3.3]{BR} give uniqueness and full support of its equilibrium probability \(m_F\). For the two-sided Gibbs estimate we use Paulin, Pollicott and Schapira \cite[Chapters 3 and 6]{PPS}. Their Gibbs measure is finite here by compactness, and the variational principle identifies its normalization with \(m_F\) and its critical exponent with \(P\). A constant rescaling of the metric, if needed to normalize the curvature bound, rescales time and the potential inversely so the integrated normalized potential is unchanged. For every sufficiently small fixed Bowen radius \(\delta>0\) we have
+\begin{equation}\label{gibbs}
+ m_F\{w:\ d(g^s w,g^s v)<\delta\ \text{for }0\le s\le t\}
+ \asymp_\delta \exp\left(\int_0^t F(g^s v)\dd s-Pt\right).
+\end{equation}
+Here \(d\) denotes the bundle distance on the quotient. One may center the dynamical ball in time by invariance. At radii below the injectivity scale the lifted and quotient conditions agree, and comparable bundle metrics only change the fixed radius. Restrict \(m_F\) to vectors based in a small ball about the projection of \(o\), lift to that ball about \(o\), and map each vector to the direction at \(o\) with the same forward point at infinity. Denote the image measure by \(\mu_o\).
+
+For a small angle radius \(r\), choose \(t\ge1\) uniquely by
+\begin{equation}\label{arcrad}
+ r j_o(t,\theta)=c_*
+\end{equation}
+with \(c_*>0\) small and fixed. On the distance sphere of radius \(t\), an arc of small fixed length \(l\) starting on the reference ray subtends angle comparable to \(l/j_o(t,\theta)\). In fact all intermediate polar factors are comparable by Lemma~\ref{jacobi}, and the arc element is \(j_o(t,\cdot)\) times the angle element. Inverting this comparison, the angular ball corresponds to arcs of length comparable to \(c_*\) on both sides. A sufficiently short chord also gives an arc of length at most a fixed multiple of its length. Radially project the chord back to the sphere, using the bound on \(j'/j\) at radii within a small fixed distance of \(t\).
+
+We explain the two inclusions needed for \eqref{gibbs}. Two rays with the same ideal endpoint stay within their initial base separation at equal forward times, by convexity and asymptoticity. Their directions are correspondingly close by using a short forward chord. For the rays at \(o\) in the angular ball, the terminal arc bound and the Jacobi ratios of Lemma~\ref{jacobi} control both positions and directions throughout \([0,t]\). Thus the preimage in the base restriction lies in a small fixed Bowen ball about \((o,\theta)\) if the base radius and \(c_*\) are small enough. Conversely, start with a sufficiently smaller Bowen radius. The orbit lifts stay close by uniqueness of the close lift below the injectivity radius. The initial base lies in the restriction and the projected ray from \(o\) has terminal chord as small as desired. The chord estimate puts its angle in the required ball. Applying \eqref{gibbs} at the two fixed radii now gives
+\begin{equation}\label{anglaw}
+ \mu_o(B(\theta,r))\asymp
+        \exp\left(\int_0^t F(g^s\theta)\dd s-Pt\right).
+\end{equation}
+This proves full support. Doubling \(r\) changes \(t\) by at most \((\log 2)/k\), since \(j'/j\ge k\). The bounded potential gives doubling.
+
+For a label starting at \(o=o_i\), take \(t=R_e\) in \eqref{arcrad} and normalize the restriction of \(\mu_o\) to that angular ball to obtain \(\sigma_e\). Its original mass is comparable to \(w_e\), and its radius has the claimed decay by \eqref{jgrowth}. The balls have bounded overlap. The ray of any common direction passes at time \(T\) within bounded distance of all corresponding \(\lambda o_j\). Lifts of each center are uniformly separated and have bounded packing in balls of fixed radius. This proves domination and the total mass bound for large \(T\). Bounded times follow by increasing constants. Reverse each segment and use the evenness of \(F\) to get the other marginal with exactly the same mass.
+\end{proof}
+
+The proposition concerns two separate projections of the segment list. No product formula for the joint distribution of \((\theta_e,\vartheta_e)\) is needed.
+
+\section{A time average on the cover}\label{kernel}
+
+Conjugation sends \(\tau\) to \(-\overline\tau\), so take \(\tau=h^{-1}-\ii\gamma\), \(h>0\), with \(\gamma\) in a bounded interval. Set
+\begin{equation}\label{ph}
+\begin{aligned}
+ P_h&=\tfrac12 h^2 D(\tau)
+     =\tfrac12(-h^2\Delta-1)+\ii h(\gamma-a)+h^2 V_\gamma,\qquad
+ V_\gamma=\gamma^2/2-\gamma a,\\
+ U(t)&=e^{-\ii tP_h/h},\qquad L=\log(1/h),\qquad T=C_0 L .
+\end{aligned}
+\end{equation}
+The differential energy inequality gives
+\(\norm{U(t)}_{2\to2}\le e^{(\gamma-\min a)t}\) for \(t\ge0\).
+Choose \(\psi\in C_c^\infty((0,\infty))\) supported close to 1 and equal to 1 near 1, and a nonnegative \(\chi\in C_c^\infty((-1,1))\) of integral one. Write
+\begin{equation}\label{K}
+ \Pi=\psi(-h^2\Delta),\qquad
+ \K=\int \chi(t-T)U(t)\Pi\dd t .
+\end{equation}
+
+\begin{prop}[Averaged kernel]\label{long}
+Let \(C_0>0\) and \(N_*>0\) be fixed. For a sufficiently large fixed \(s_0\) and \(s_0\le s\le T+2\), replace \(\chi(t-T)\) in \eqref{K} by a smooth window supported in \(|t-s|\le1\), with uniformly bounded derivatives of every order. In a pair of lifted patches, modulo an \(O(h^{N_*})\) error in \(L^2\) operator norm, the resulting kernel against Riemannian volume is the sum over \(|R_e-s|\le D\) of
+\begin{equation}\label{lift}
+ h^{-1/2}e^{\ii r/h}j(x,\lambda y)^{-1/2}
+       e^{\gamma r-I_a(x,\lambda y)}\,b_e(x,y;h),
+       \qquad r=d(x,\lambda y).
+\end{equation}
+Here \(x\) is the input and \(y\) the output, \(D\) is fixed, and
+\(\norm{b_e}_{C^j}\le C_j(1+s)^{C_j}\) for every fixed \(j\). The construction works for any fixed \(C_0\).
+\end{prop}
+
+\begin{proof}
+The point of prescribing both endpoints is that higher transport equations then cost powers of time. This permits a choice of expansion order after \(C_0\) has been fixed.
+
+\smallskip
+\noindent\emph{Starting the construction.}
+Choose \(t_0>0\) so small that even a slightly enlarged speed annulus
+\(\rho_1\le r/t\le\rho_2\) about \(\operatorname{supp}\psi(\rho^2)\), with \(0<\rho_1<1<\rho_2\), travels less than the injectivity radius in time \(t_0\).
+The fixed-time semiclassical parametrix with a spectral cutoff \cite[Chapters 10 and 14]{Zwo} gives at \(t_0\) a kernel with factor \(h^{-1}\), phase \(r^2/(2t_0)+t_0/2\) and a smooth amplitude expansion supported inside the enlarged annulus. Indeed the principal Hamiltonian is \((|\xi|_g^2-1)/2\). The graph projects nonsingularly to the endpoint pair there, so stationary phase eliminates the initial momentum in dimension two. The term of order \(h\) in \eqref{ph} enters the transport equation. The initial error can be made \(O(h^J)\) in operator norm for any fixed \(J\). With the same distance phase and Riemannian kernel convention, local expansions agree on overlaps by uniqueness of the coefficients. Equivalently one may sum a fixed partition in the input variable. This gives equivariant initial data on the cover, supported away from \(r=0\).
+
+\smallskip
+\noindent\emph{Continuation.}
+For \(t\ge t_0\), set
+\begin{equation}\label{W}
+ S(t,r)=\frac{r^2}{2t}+\frac t2,\qquad
+ W(t,x,\lambda y)=\frac{\sqrt r}{t\sqrt{j(x,\lambda y)}}
+        \exp\left(\gamma t-\frac{t}{r}I_a(x,\lambda y)\right).
+\end{equation}
+Continue each branch in the form
+\[
+ h^{-1}e^{\ii S/h}W\sum_{l=0}^{n} h^l c_l(t,x,\lambda y).
+\]
+The eikonal equation is \(S_t+((S_r)^2-1)/2=0\). In the lifted output variable the radial transport field has divergence \(1/t+(r/t)\partial_r\log j\).
+Writing \(\mathcal L=\partial_t+(r/t)\partial_r\), one has
+\[
+ \mathcal L\log W+\tfrac12\big(1/t+(r/t)\partial_r\log j\big)
+          =\gamma-a(\lambda y).
+\]
+Substitution into \(\ii h\partial_t-P_h\) gives
+\begin{equation}\label{transport}
+ \mathcal L c_0=0,\qquad
+ \mathcal L c_{l+1}=\ii W^{-1}(\Delta_{\mathrm{out}}/2-V_\gamma)(Wc_l).
+\end{equation}
+Choose the initial coefficients by division by \(W(t_0)\) on the annulus. All coefficients remain supported there in the speed variable, since \(r/t\) is constant on characteristics.
+
+Every fixed derivative in \(t,x,\lambda y\) of \(c_l\) grows at most polynomially in \(1+t\). First, after division by \(W\), the coefficients of the differential operator on the right of \eqref{transport} involve only derivatives of \(\log W\) and the potential. They have these bounds by Lemma~\ref{jacobi}, since \(r\ge\rho_1 t_0\). Second, at an earlier time \(s'\in[t_0,t]\) the output point on the characteristic is \(c(s'r/t)\) on the prescribed segment. Its derivatives in both endpoints and the times are polynomially bounded by the same lemma. Integrating \eqref{transport} along this one segment proves the assertion by induction, including derivatives at the integration limits. In particular the exponential in the bound \(|W|\le C e^{Ct}\) has rate independent of \(l\).
+
+Sum over the deck transformations. Packing and volume comparison bound the number of relevant lifts on a fixed pair of patches by \(Ce^{Ct}\). The first unused transport term therefore gives an operator residual bounded by \(C_n h^n(1+t)^{C_n}e^{Ct}\), using the kernel supremum on the compact quotient. The exponential rate is independent of \(n\). Duhamel's formula costs at most \(h^{-1}(T+3)\) times another exponential of fixed rate for \(t\le T+3\). Taking \(n\) and the initial accuracy sufficiently large gives error \(O(h^{N_*})\) uniformly up to this time. The differential equation is solved before localization to the final output patches, so derivatives of a final partition do not enter the residual.
+
+\smallskip
+\noindent\emph{Integration in time.}
+Insert a smooth cutoff in \(r-s\) equal to one on \([-2,2]\) and supported in \((-3,3)\). On its complement, \(|S_t|\gtrsim(1+s)^{-1}\) on the window. Each integration by parts gains \(h\) times a polynomial in \(1+s\). The preceding exponential rates stay fixed, so taking enough integrations gives the required remainder even after summation.
+On the cutoff,
+\[
+ S(t,r)-r=\frac{(t-r)^2}{2t}.
+\]
+Remove \(e^{\ii r/h}j^{-1/2}e^{\gamma r-I_a}\) and put \(z=(t-r)/\sqrt t\). The phase left in the exponential is \(z^2/(2h)\), independent of the endpoints. The remaining exponential weight is
+\(\exp((t-r)(\gamma-I_a/r))\), bounded on the cutoff. The inverse change of variable and its Jacobian cost only fixed powers of \(1+s\) at each derivative order. All differentiated amplitudes in \(z\) thus have polynomial bounds and stay in a fixed compact interval. The quadratic oscillatory integral is \(O(h^{1/2})\) times such bounds, also after any fixed endpoint differentiation. Together with the prefactor \(h^{-1}\) this gives \eqref{lift}. Keeping the entire quadratic integral in \(b_e\) avoids summing a stationary phase remainder over the lifts. Enlarging the distance window by the patch diameters gives the stated \(D\).
+\end{proof}
+
+\subsection{The segment space}\label{factor}
+
+For the rest of the proof take \(C_0>1/q_-\). We fix the small patch sizes subject also to the local conditions in Sections~\ref{join} and \ref{exterior}, which depend only on the geometry. By Lemma~\ref{jacobi} and \eqref{weights},
+\begin{equation}\label{weightcmp}
+ \frac{j(x,\lambda y)^{-1/2}e^{\gamma r-I_a(x,\lambda y)}}
+      {w_e e^{(P+\gamma)s}}\asymp 1,\qquad |R_e-s|\le D ,
+\end{equation}
+and all fixed derivatives of this ratio are polynomially bounded in \(1+s\). In particular this estimate applies to earlier windows even when the following phase separation is unavailable.
+
+Apply Proposition~\ref{long} at \(s=T\). Choose \(1/C_0<\kappa'<q_-\). By \eqref{split}, all fixed derivatives of \(E_{R_e}/h\) are bounded, since \(R_e=T+O(1)\). Absorb \(e^{\ii E_{R_e}/h}\) exactly into the amplitude. The remaining phase is
+\[
+ R_e+B_{o_i,\theta_e}(x)+B_{o_j,\vartheta_e}(y).
+\]
+Use a partition of unity at both ends supported strictly inside coordinate boxes of period \(2\pi\). Take smooth \(\zeta_i\) compactly supported in these boxes and equal to one on the partition supports. Extend the partitioned amplitudes, including the ratio \eqref{weightcmp}, by zero and expand in Fourier series. For \(m=(m_1,m_2)\in\mathbb Z^2\times\mathbb Z^2\), let \(\pi_m=c\langle m\rangle^{-40}\) be a probability distribution, where \(\langle m\rangle=(1+|m|^2)^{1/2}\). The coefficients are \(\pi_m d_{e,m}\) with \(\sup_{e,m}|d_{e,m}|\le C(1+T)^C\) by integration by parts.
+
+Define \(\HH=\ell^2(\{(e,m)\},w_e\pi_m)\) and the maps \(A:L^2(M)\to\HH\), \(B:\HH\to L^2(M)\), and diagonal \(D_0:\HH\to\HH\) by
+\begin{equation}\label{ABD}
+\begin{aligned}
+ (Au)(e,m)&=\int \zeta_i(x)e^{\ii m_1\cdot x}e^{\ii B_{o_i,\theta_e}(x)/h}u(x)\dv(x),\\
+ (Bv)(y)&=\sum_{e,m} w_e\pi_m\,\zeta_j(y)e^{\ii m_2\cdot y}
+                     e^{\ii B_{o_j,\vartheta_e}(y)/h}v(e,m),\\
+ D_0(e,m)&=h^{-1/2} e^{(P+\gamma)T}e^{\ii R_e/h}d_{e,m}.
+\end{aligned}
+\end{equation}
+In each term \(i,j\) are the endpoints of \(e\), and local functions extend by zero. Both displayed Busemann phases have the same sign. These are complex linear maps with no implicit conjugation in the integral. Fourier inversion and Proposition~\ref{marginal} give
+\begin{equation}\label{factorized}
+ \K=B D_0 A+O_{L^2\to L^2}(h^{N_*}),\quad
+ \norm A+\norm B\le C,\quad
+ \norm{D_0}\le C(1+T)^C h^{-1/2}e^{(P+\gamma)T}.
+\end{equation}
+The boundedness of \(A\) and \(B\) follows by Cauchy--Schwarz and the bounded sum of the weights.
+
+\section{The phase at a junction}\label{join}
+
+We now estimate the product in the opposite order. The diagonal operator \(D_0\) does not occur in this step. In particular the Fourier coefficients \(d_{e,m}\), for which we have no angular regularity, do not enter the oscillatory estimate.
+
+\begin{prop}\label{joinprop}
+The patches may be chosen so that for the \(b_0>0\) of \eqref{exponents},
+\begin{equation}\label{AB}
+ \norm{AB}_{\HH\to\HH}\le C h^{1/2+b_0}.
+\end{equation}
+The exponent depends on the finite angular data and the damping, independently of \(C_0>1/q_-\) and of the spectral strip.
+\end{prop}
+
+\begin{proof}
+Fix a patch where one segment ends and a patch where the next starts. For overlapping patches identify their lifts in the same small coordinate ball. For fixed Fourier modes \(m,n\) the kernel relative to the label weights is
+\begin{equation}\label{joinint}
+ J_{m,n}(\theta,\varphi)=
+ \int e^{\ii(B_{o,\theta}(z)+B_{o',\varphi}(z))/h}
+                  a_{m,n}(z)\dd z .
+\end{equation}
+Here \(\theta,\varphi\) are the two directions towards the remote ends, one from each label. The density, cutoffs and Fourier modes give
+\(\norm{a_{m,n}}_{C^j}\le C_j M_{m,n}^j\), \(M_{m,n}=1+|m|+|n|\).
+Disjoint patches contribute zero.
+
+\smallskip
+\noindent\emph{Uniform local coordinates.}
+When the centers coincide, stationarity at that center requires opposite directions. For such a pair choose normal coordinates \((v,u)\) along and across the reference geodesic. If \(S=B_{o,\theta}+B_{o',\varphi}\), at this configuration \eqref{hess} gives
+\[
+ S_{uu}\ge2k,\qquad
+ |\partial_\theta\partial_u B_{o,\theta}|
+ =|\partial_\varphi\partial_u B_{o',\varphi}|=1 .
+\]
+The bounds persist with positive lower constants on neighborhoods by Section~\ref{regularity}. Fix a slightly enlarged transverse interval on which \(S_{uu}\) is positive and \(S_u\) has opposite signs at the two ends. For small changes in the centers, the angles and \(v\) there is a unique root \(u_*=u_*(v,\theta,\varphi)\) of \(S_u=0\) inside that interval. The root may lie outside the amplitude support.
+
+Take such neighborhoods of the compact family of coincident-center opposite pairs. On the remainder of the coincident-center configurations outside a smaller cover of this family, the spatial gradient is bounded away from zero. These two types of open sets cover all nearby center pairs with a uniform margin by compactness. Choose the patch radii small enough that any overlapping pair lies in this cover and the supports are interior to the working intervals. For each patch pair, subdivide the angles into finitely many disjoint rectangles, keeping a small enlargement of each in a single such neighborhood. On the nonstationary rectangles two spatial integrations by parts bound \eqref{joinint} by \(C h^2 M_{m,n}^2\).
+
+\smallskip
+\noindent\emph{The critical value.}
+On the other rectangles stationary phase in \(u\) gives
+\begin{equation}\label{stat}
+\begin{aligned}
+ J_{m,n}&=(2\pi h)^{1/2}e^{\ii\pi/4}
+     \int e^{\ii\Phi_v(\theta,\varphi)/h}
+       \frac{a_{m,n}(v,u_*)}{\sqrt{S_{uu}(v,u_*)}}\dd v
+       +O(h^{3/2}M_{m,n}^6),\\
+ \Phi_v(\theta,\varphi)&=S(v,u_*),\qquad
+ \partial_\theta\partial_\varphi\Phi_v
+   =-\frac{(\partial_\theta\partial_u B_{o,\theta})
+            (\partial_\varphi\partial_u B_{o',\varphi})}{S_{uu}}(v,u_*).
+\end{aligned}
+\end{equation}
+For uniformity in the first line, use the signed square root of \(2(S(v,u)-S(v,u_*))\) as transverse coordinate, with the sign of \(u-u_*\). Strict convexity and the bounded spatial jets control the change and its inverse. Extend the transformed amplitude by zero. Fourier inversion in the quadratic integral replaces \(e^{-\ii h\xi^2/2}\) by 1 with error bounded by \(h\xi^2/2\). Four derivatives of the transformed amplitude suffice to integrate this error. This also treats a critical point crossing the edge of the support.
+
+For the second line, differentiate the critical value first in \(\theta\), then use \(\partial_\varphi u_*=-S_{u\varphi}/S_{uu}\). Only one angular derivative of each family enters. On the transverse section, the covector \(\xi_u=\partial_u B_{o,\theta}(v,u_*)\) equals \(-\partial_u B_{o',\varphi}(v,u_*)\). The pullback of \(\mathrm d\xi_u\wedge\mathrm du\) has density \((\partial_\theta\partial_u B_{o,\theta})\partial_\varphi u_*\), exactly the mixed derivative in \eqref{stat}. In particular it has constant sign and absolute value bounded above and away from zero on the enlarged rectangle. Integrating it gives \eqref{cross}. Section~\ref{regularity} and the implicit equation give a Lipschitz norm \(O(M_{m,n}^6)\) for the amplitude in the first line.
+
+\smallskip
+\noindent\emph{Taking the label norm.}
+By Proposition~\ref{marginal}, with \(1/C_0<\kappa<q_-\), the spreading radius is \(O(e^{-\kappa T})=o(h)\). Apply Lemma~\ref{anglelemma} at each \(v\) to the exact two label lists, then integrate over a fixed \(v\)-interval. The norm for fixed modes is bounded by \(C h^{1/2+b_0}M_{m,n}^6\), with common constants in \eqref{constants} and \eqref{exponents} for these finitely many rectangles and measures. Bounded total masses give the same bound for the errors and the nonstationary pieces. Finally
+\(\sum_{m,n}\pi_m\pi_n M_{m,n}^{12}<\infty\), so Cauchy--Schwarz in the modes proves \eqref{AB}.
+\end{proof}
+
+\section{The strip and the size of the inverse}\label{resolvent}
+
+Fix \(G<d_*\), restrict \(\gamma\) to a compact interval ending at \(G\), and choose \(C_0\) so that
+\begin{equation}\label{budget}
+ 1/q_-< C_0<2/q_-,\qquad b'=C_0\max(0,P+G)<b_0 .
+\end{equation}
+This is possible because \(P+G<q_-b_0\). In the sequel \(C(1+T)^C\) denotes a polynomial bound whose constants may change. From \eqref{factorized} and \eqref{AB},
+\begin{equation}\label{return}
+ \norm{D_0 AB}\le C(1+T)^C h^{b_0-b'}=o(1).
+\end{equation}
+The relevant inverse acts on the segment space before it is transferred to the surface. In fact, writing \(H_0=1-B D_0 A\), direct multiplication gives
+\begin{equation}\label{inv}
+ H_0^{-1}=1+B(1-D_0 AB)^{-1}D_0 A,\qquad
+ \norm{H_0^{-1}}\le 1+2\norm B\norm{D_0}\norm A
+\end{equation}
+for small \(h\). Equivalently \((B D_0 A)^n=B(D_0 AB)^{n-1}D_0 A\). Thus only one exterior factor \(h^{-1/2}\) remains, regardless of \(n\).
+
+\subsection{A right parametrix}\label{right}
+
+A polynomial bound suffices for the spectral strip. To prepare for the decay estimate we keep track of the operator that multiplies \eqref{inv}. Let
+\[
+ \Xi(t)=\int_t^\infty\chi(s-T)\dd s,\qquad
+ Q=Q_{\mathrm{ell}}+\frac{\ii}{h}\int_0^\infty\Xi(t)U(t)\Pi\dd t .
+\]
+The right elliptic parametrix away from \(|\xi|_g=1\) gives
+\(P_h Q_{\mathrm{ell}}=1-\Pi+O(h^4)\), with \(Q_{\mathrm{ell}}\) uniformly bounded from \(L^2\) to semiclassical \(H^2\) \cite{Zwo}. Indeed the full symbol of \(1-\Pi\) vanishes to all orders near that characteristic surface. For fixed \(h\), \(Q\) maps into \(H^2\) by the cutoff and invariance of the generator domain. Integration by parts using \(P_h U(t)=\ii h\partial_t U(t)\), \(\Xi(0)=1\), gives
+\begin{equation}\label{rightid}
+ P_h Q=1-\K+O(h^4)=H_0+R_h,\qquad \norm{R_h}=O(h^4).
+\end{equation}
+Here \eqref{factorized} was used with \(N_*=4\). The bound \(\norm{H_0^{-1}}\le C(1+T)^C h^{-1/2-b'}\) makes \(1+R_h H_0^{-1}\) invertible with bounded inverse. Thus \(P_h\) is surjective. It is elliptic of index zero as a map \(H^2\to L^2\), being a compact perturbation of \(h^2(1-\Delta)/2\). Consequently
+\begin{equation}\label{Qinv}
+\begin{aligned}
+ P_h^{-1}&=Q H_0^{-1}(1+R_h H_0^{-1})^{-1},\\
+ Q H_0^{-1}&=Q+QB(1-D_0 AB)^{-1}D_0 A .
+\end{aligned}
+\end{equation}
+The elementary evolution bound already makes \(Q\) polynomial in \(h^{-1}\).
+
+To pass to the essential gap, for \(\Rea\tau\ne0\) the identity preceding \eqref{variance} bounds \(\gamma\) between \(\min a\) and \(\max a\). For \(\tau=-\ii\gamma\), a normalized mode satisfies
+\(\norm{\nabla v}_2^2+\gamma^2-2\gamma\int a|v|^2\dv=0\), so \(|\gamma|\le2\norm{a}_\infty\). The analytic Fredholm theorem gives discrete spectrum, since the pencil is invertible high on the positive imaginary axis. The preceding high-frequency inverse thus leaves only finitely many frequencies above each line \(\Ima\tau=-G\), \(G<d_*\). This proves \eqref{gap} without any assertion at the boundary.
+
+\subsection{The exterior factors}\label{exterior}
+
+We sharpen \eqref{Qinv} to prove \eqref{res}. The first gain comes from separating the input directions at the initial point. The second uses curvature at the junction of a shorter segment with a column of \(B\). Put
+\begin{equation}\label{eta}
+ M_+=\max(0,G-\min a),\qquad
+ \zeta=\min\left\{\frac1{2q_-},\frac1{4(1+M_+)}\right\},
+ \qquad \eta=\frac{\alpha q_-\zeta}{64}.
+\end{equation}
+In particular \(0<\eta\le\alpha/128\). We will prove
+\begin{equation}\label{outer}
+ \norm A\le C h^{\alpha/8},\quad
+ \norm Q\le C(1+T)^C h^{-3/2+2\eta},\quad
+ \norm{QB}\le C(1+T)^C h^{-1-b'} .
+\end{equation}
+
+\smallskip
+\noindent\emph{Input directions.}
+On a sufficiently small source patch,
+\begin{equation}\label{anglegrad}
+ |\mathrm d_z B_{o,\theta}(z)-\mathrm d_z B_{o,\theta'}(z)|
+                      \ge c\,\mathrm{dist}_{S^1}(\theta,\theta').
+\end{equation}
+At the center this is the chord bound for the unit circle. In coordinates the angular derivative differs uniformly little from its value at the center by Section~\ref{regularity}. Integrating this error along a shortest arc proves \eqref{anglegrad}. Restrict \(A\) to one source patch and one Fourier mode, omitting the mode weight for the moment. In the product with its adjoint the Fourier factors cancel and the phase is a difference of the two Busemann functions. At angular distance at most \(h^{1/4}\) the row and column masses are \(O(h^{\alpha/4})\) by \eqref{mass}. For the remaining pairs one integration by parts gives \(O(h^{1/2})\). Indeed the vector field \(\nabla\phi/|\nabla\phi|^2\) for the phase difference \(\phi\) and its first derivatives are \(O(h^{-1/2})\) by \eqref{anglegrad} and bounded Hessians. Schur's test and the square root give the first estimate of \eqref{outer}. Sum the squared estimates over the finitely many patches and over modes with weights \(\pi_m\).
+
+\smallskip
+\noindent\emph{Earlier windows.}
+Use a smooth partition in \(t\) with unit-radius supports, bounded overlap and uniform derivative bounds in the integral defining \(Q\). Its products with \(\Xi\) obey the window hypotheses of Proposition~\ref{long}. Denote a window integral before the factor \(\ii/h\) by \(K_s\), with center \(s\). Centers up to \(\zeta L+2\) cost at most \(C h^{-1/4}\) per window by \(M_+\zeta\le1/4\). For \(s>\zeta L+2\), use \eqref{lift} with its original distance phase. Fix an output point \(y\) and a patch pair. By \eqref{weightcmp} the kernel row, apart from the separate operator remainder, has the form
+\[
+ h^{-1/2}e^{(P+\gamma)s}
+       \sum_e w_e e^{\ii d(x,\lambda y)/h} b'_e(x,y),
+ \qquad \norm{b'_e}_{C^j}\le C_j(1+T)^{C_j}.
+\]
+In its squared \(L^2_x\) norm take \(\delta_s=e^{-q_-s/8}\). Pairs of input angles within \(\delta_s\) have product mass \(O(\delta_s^\alpha)\) by Proposition~\ref{marginal} with \(\kappa=q_-/2\) and \eqref{mass}. For all other pairs, \eqref{split} with \(\kappa'=q_-/4\) and \eqref{anglegrad} bound the gradient of the distance difference below by \(c\delta_s\), since \(e^{-q_-s/4}=o(\delta_s)\). The spatial Hessians are uniformly bounded by distance comparison. Integration by parts thus costs at most a polynomial in \(1+T\) times
+\[
+ h\delta_s^{-2}=h e^{q_-s/4}\le C h^{1/2},
+\]
+by \eqref{budget}. Taking square roots, integrating in \(y\) over fixed volume, and adding the operator remainder gives
+\[
+ \norm{K_s}\le C(1+T)^C h^{-1/2} e^{(P+\gamma)s}
+       \left(e^{-\alpha q_-s/16}+h^{1/4}\right)+O(h^4).
+\]
+Here \(P+G<q_-b_0\le q_-\alpha/1000\), so the first term inside parentheses times the exponential is \(O(h^{\alpha q_-\zeta/32})\). The second is \(O(h^{1/4-b'})\). Both are \(O(h^{2\eta})\). Restoring \(h^{-1}\), adding the initial windows and \(Q_{\mathrm{ell}}\), and summing \(O(1+T)\) terms proves the middle bound of \eqref{outer}.
+
+\smallskip
+\noindent\emph{An earlier window applied to a column.}
+For \(QB\) use the evolution bound only for bounded times. Choose the remaining window centers so large that all contributing distances are at least one on the enlarged patches. For a column of \(B\) in \eqref{ABD} the phase in the intermediate variable \(z\), after identifying overlapping lifts, is
+\[
+ B_{o,\theta}(z)+d(z,y'),
+\]
+where \(y'\) is the lifted output. Choose normal coordinates at \(o\) with one coordinate transverse to \(\theta\). The Busemann Hessian in that direction is at least \(k\) at \(o\), and the distance has nonnegative covariant Hessian. The ordinary second derivative of their sum is at least \(k/2\) throughout a small patch, by \eqref{hess}, uniform spatial regularity, bounded gradients and small Christoffel symbols. These choices are uniform before the partition is fixed.
+
+The one-dimensional second derivative estimate gains \(C h^{1/2}\) times a bound on the amplitude and its first transverse derivative. Indeed the set where the first phase derivative has absolute value at most \(\sqrt h\) has length \(O(\sqrt h)\), and monotonicity permits integration by parts on the two remaining intervals. By \eqref{weightcmp} the cost after extracting the weights is polynomial in \(1+T\) and at most linear in \(1+|m|\) for column mode \(m\). This gain cancels \(h^{-1/2}\) in \eqref{lift}. Summing over lifts by Proposition~\ref{marginal} and integrating in the other coordinate gives column norms at most
+\(C(1+T)^C(1+|m|)e^{(P+\gamma)s}\).
+The column weights have bounded total mass and bounded second mode moment. Cauchy--Schwarz, with the operator remainders applied directly to \(B\), gives
+\(\norm{K_s B}\le C(1+T)^C h^{-b'}\). Summation and the prefactor in \(Q\) give the last estimate in \eqref{outer}.
+
+\smallskip
+\noindent\emph{Conclusion of Theorem~\ref{main}.}
+By \eqref{factorized}, \eqref{return}, \eqref{Qinv} and \eqref{outer},
+\[
+ \norm{P_h^{-1}}\le C(1+T)^C
+      \left(h^{-3/2+2\eta}+h^{-3/2+\alpha/8-2b'}\right).
+\]
+Since \(b'<b_0\le\alpha/1000\), we have \(\alpha/8-2b'>2\eta\). Absorb logarithms into \(h^{-\eta}\) and use \(D(\tau)^{-1}=(h^2/2)P_h^{-1}\). This proves \eqref{res}.\hfill\(\square\)
+
+\section{From the strip to energy decay}\label{time}
+
+\begin{proof}[Proof of Corollary~\ref{energy}]
+The energy identity gives \(\frac{d}{dt}E=-2\int_M a|u_t|^2\dv\), so the wave semigroup is contractive on \(\E\). The domain of \(\G\) is \(\E^1\) with equivalent graph norm by elliptic regularity, and the resolvent is compact. Away from zero the pencil and generator frequencies correspond by \(\tau=\ii z\). Indeed, before taking the quotient, elimination in \((z-\G)(u,v)=(f,g)\) gives
+\begin{equation}\label{eliminate}
+ D(\ii z)u=g+(z+2a)f,\qquad D(\ii z)v=zg+\Delta f,\qquad v=zu-f .
+\end{equation}
+For \(z\ne0\) a constant change of representative of \(f\) alters only \(u\) by a constant. This also proves the correspondence on the quotient. Thus Theorem~\ref{main} gives the asserted finite-rank projection.
+
+Fix \(c>0\) and take \(-d'\le\Rea z\le c\), \(h=|\Ima z|^{-1}\) small. With \(\eta\) from \eqref{eta} for \(G=d'\), let \(\sigma=1/2-\eta\). The scalar inverse in \eqref{eliminate} has \(L^2\) norm \(O(h^{1-\sigma})\). Pairing the scalar equation with its solution gives \(L^2\to H^1\) norm \(O(h^{-\sigma})\), since the multiplication terms have size \(O(h^{-2})\). Conjugation gives the same for the adjoint, hence the inverse has \(H^{-1}\to L^2\) norm \(O(h^{-\sigma})\) by duality.
+
+For unit energy data choose the mean-zero representative of \(f\). The second equation in \eqref{eliminate} gives \(\norm v_2=O(h^{-\sigma})\), using the two bounds separately on \(zg\) and \(\Delta f\). Then \(\norm u_2=O(h^{1-\sigma})\) and \(\norm{\Delta u}_2=O(h^{-1-\sigma})\) by the system. Pairing the Laplacian with \(u\) gives \(\norm{\nabla u}_2=O(h^{-\sigma})\). On the invariant complement of \(\mathcal P_{d'}\), the resolvent is therefore holomorphic on the strip with norm \(O(\langle\Ima z\rangle^\sigma)\), including the bounded part by compactness.
+
+For smooth \(x\) in this complement take a smooth cutoff \(\varphi\) zero up to time zero and one from time one on. Extend
+\(w(t)=\varphi(t)e^{t\G}x\) by zero to negative times. It is driven by \(f_1(t)=\varphi'(t)e^{t\G}x\), supported in \([0,1]\). On \(\Rea z=c\) its Laplace transform is the resolvent times that of \(f_1\). Move the inversion line to \(-d'\) using the rapid decay of the latter transform throughout the strip. Plancherel gives
+\[
+ \norm{e^{d't}w}_{L^2(\R;\E)}
+ \le C\norm{e^{d't} f_1}_{H^\sigma(\R;\E)}
+ \le C'\norm{x}_{\E^\sigma}.
+\]
+The last map is bounded at orders zero and one by contractivity and differentiation, hence at \(\sigma\) by interpolation of the Sobolev spaces. The Riesz projections are bounded on these spaces by commutation on the generator domain and interpolation. Their ranges consist of smooth generalized eigenvectors by ellipticity. Smooth projected data are therefore dense. For \(t\ge2\), contractivity bounds the squared norm at \(t\) by its integral over \([t-1,t]\), giving the factor \(C e^{-2d't}\). For bounded times use contractivity directly. Apply this to \(x=(1-\mathcal P_{d'})U\), and use \(\sigma<1/2\) and \(d'\ge d\).
+\end{proof}
+
+For nonzero nonnegative damping on a connected surface no imaginary-axis eigenvalue remains in \(\E\). Dissipation makes a nonzero-frequency eigenmode vanish on \(\{a>0\}\), and elliptic unique continuation makes it vanish everywhere. At zero, \(v\) is constant and \(\Delta u=2av\). Integrating gives \(v=0\) and then \(u\) constant. Thus the finite spectral terms allow an all-data estimate at any positive rate below both the essential bound and the rates of all the omitted modes. The factor of two in the energy exponent in \eqref{decay} comes from squaring the norm.
+
+\paragraph{Finite checks.}
+The accompanying program checks rational examples of the pencil identity \eqref{variance}, the transport and critical-value formulas, the scale inequalities in the angular argument, the rectangular inverse \eqref{inv} and the exponents in \eqref{outer}. It also tests \eqref{eliminate} with noncommuting matrices. The Gibbs estimates, long-time construction, oscillatory bounds and spectral conclusions are analytic arguments. No finite test certifies them.
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{PW2}
+\small
+\setlength{\itemsep}{3pt}
+
+\bibitem[BLT]{BLT}
+A.~Backus, J.~Leng and Z.~Tao,
+\refdoi{10.2140/apde.2025.18.1769}{The fractal uncertainty principle via Dolgopyat's method in higher dimensions},
+Anal. PDE \textbf{18} (2025), no.~7, 1769--1804.
+
+\bibitem[BD]{BD}
+J.~Bourgain and S.~Dyatlov,
+\refdoi{10.4007/annals.2018.187.3.5}{Spectral gaps without the pressure condition},
+Ann. of Math. (2) \textbf{187} (2018), no.~3, 825--867.
+
+\bibitem[Bo]{Bow}
+R.~Bowen,
+\refdoi{10.1090/S0002-9947-1972-0285689-X}{Entropy-expansive maps},
+Trans. Amer. Math. Soc. \textbf{164} (1972), 323--331.
+
+\bibitem[BR]{BR}
+R.~Bowen and D.~Ruelle,
+\refdoi{10.1007/BF01389848}{The ergodic theory of Axiom A flows},
+Invent. Math. \textbf{29} (1975), no.~3, 181--202.
+
+\bibitem[DJ]{DJ}
+S.~Dyatlov and L.~Jin,
+\refdoi{10.2140/apde.2018.11.1457}{Dolgopyat's method and the fractal uncertainty principle},
+Anal. PDE \textbf{11} (2018), no.~6, 1457--1485.
+
+\bibitem[DJN]{DJN}
+S.~Dyatlov, L.~Jin and S.~Nonnenmacher,
+\refdoi{10.1090/jams/979}{Control of eigenfunctions on surfaces of variable curvature},
+J. Amer. Math. Soc. \textbf{35} (2022), no.~2, 361--465.
+
+\bibitem[Ji]{Jin}
+L.~Jin,
+\refdoi{10.1007/s00220-019-03650-x}{Damped wave equations on compact hyperbolic surfaces},
+Comm. Math. Phys. \textbf{373} (2020), no.~3, 771--794.
+
+\bibitem[KH]{KH}
+A.~Katok and B.~Hasselblatt,
+\refdoi{10.1017/CBO9780511809187}{Introduction to the Modern Theory of Dynamical Systems},
+Encyclopedia of Mathematics and its Applications, vol.~54, Cambridge University Press, 1995.
+
+\bibitem[PPS]{PPS}
+F.~Paulin, M.~Pollicott and B.~Schapira,
+\refdoi{10.24033/ast.975}{Equilibrium states in negative curvature},
+Ast\'erisque \textbf{373} (2015), viii+281 pp.
+
+\bibitem[PW1]{PW1}
+Q.~Peng and P.~Wu,
+\emph{A strict half-Ruelle entropy gap on closed Anosov surfaces},
+preprint (2026), \href{https://doi.org/10.5281/zenodo.25700789}{doi:10.5281/zenodo.25700789}.
+
+\bibitem[PW2]{PW2}
+Q.~Peng and P.~Wu,
+\emph{Prevalent exponential stabilization and Schr\"odinger observability without geometric control in all dimensions},
+preprint (2026), \href{https://doi.org/10.5281/zenodo.25723738}{doi:10.5281/zenodo.25723738}.
+
+\bibitem[Pe]{Pet}
+P.~Petersen,
+\refdoi{10.1007/978-3-319-26654-1}{Riemannian Geometry},
+Graduate Texts in Mathematics, vol.~171, Springer, 2016.
+
+\bibitem[RT]{RT}
+J.~Rauch and M.~Taylor,
+\refdoi{10.1002/cpa.3160280405}{Decay of solutions to nondissipative hyperbolic systems on compact manifolds},
+Comm. Pure Appl. Math. \textbf{28} (1975), no.~4, 501--523.
+
+\bibitem[Sc]{Sch}
+E.~Schenck,
+\refdoi{10.1007/s00220-010-1105-9}{Energy decay for the damped wave equation under a pressure condition},
+Comm. Math. Phys. \textbf{300} (2010), no.~2, 375--410.
+
+\bibitem[Sj]{Sj}
+J.~Sj\"ostrand,
+\refdoi{10.2977/prims/1195142811}{Asymptotic distribution of eigenfrequencies for damped wave equations},
+Publ. Res. Inst. Math. Sci. \textbf{36} (2000), no.~5, 573--611.
+
+\bibitem[Zw]{Zwo}
+M.~Zworski,
+\refdoi{10.1090/gsm/138}{Semiclassical Analysis},
+Graduate Studies in Mathematics, vol.~138, American Mathematical Society, 2012.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,28 @@
+{
+  "title": "Damped wave essential spectral gaps beyond the topological pressure line on negatively curved surfaces",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>On every fixed smooth closed strictly negatively curved surface we prove a strict improvement of the topological pressure bound for the essential spectral gap of the wave equation with smooth damping 2<i>a</i>∂<sub>t</sub>, <i>a</i> ≥ 0. Write <i>q</i> for the balanced unstable expansion rate, <i>q</i><sub>−</sub> for its least invariant mean and <i>P</i> = <i>P</i><sub>top</sub>(−<i>a</i> − <i>q</i>/2) for the pressure on the full unit cotangent bundle. We obtain γ<sub>ess</sub> ≥ −<i>P</i> + <i>q</i><sub>−</sub><i>b</i><sub>0</sub> &gt; −<i>P</i> for some <i>b</i><sub>0</sub> &gt; 0 depending on the metric and damping. This includes <i>P</i> &lt; 0 when geometric control fails. For each 0 &lt; <i>d</i> &lt; −<i>P</i> + <i>q</i><sub>−</sub><i>b</i><sub>0</sub>, removal of finitely many generalized modes gives energy decay <i>O</i>(e<sup>−2dt</sup>) for <i>H</i><sup>3/2</sup> × <i>H</i><sup>1/2</sup> data. We factor a time average of the damped propagator through long geodesic segments. The Gibbs measure controls each endpoint direction separately. At the junction of two segments, transverse stationary phase produces a mixed angular derivative that forces cancellation on successive scales.</p>",
+  "keywords": [
+    "damped wave equation",
+    "essential spectral gap",
+    "topological pressure",
+    "negative curvature",
+    "Gibbs measures"
+  ]
+}
