@@ -41,6 +41,27 @@ def abs2(z):
     return z[0]**2 + z[1]**2
 
 
+def comparison_checks():
+    # Constant curvature -1 and constant damping c. Both potentials
+    # are constant and the geodesic flow has topological entropy 1.
+    for c in (Q(1, 8), Q(1, 2), Q(1), Q(7, 3)):
+        F = -c-Q(1, 2)
+        P, P2 = 1+F, 1+2*F
+        a_old = 2*c
+        p_old = -(1-1-a_old)
+        d2 = -P2/2
+        check("pressure normalization", d2 == p_old/2 == c)
+        for alpha in (Q(1, 3), Q(1, 11), Q(1, 10**6)):
+            b = alpha/2000
+            check("threshold comparison", P2 <= 2*P-alpha)
+            check("threshold comparison", d2 >= -P+alpha/2 > -P+b)
+        for s in (d2/6, d2/2, 99*d2/100):
+            lower = 5/(2*(d2-s))
+            K = int(lower)+1
+            check("strip exponents", K > lower == 5/(p_old-2*s))
+            check("strip exponents", -1+K*s > -Q(1, 2))
+
+
 def pencil_checks():
     for h, g in product((Q(1, 2**j) for j in range(3, 10)),
                         (Q(1, 13), Q(1, 4), Q(1), Q(3, 2))):
@@ -130,20 +151,22 @@ def tree_checks():
     one = Q(1)
     for m, H, d, p in product((Q(1, 8), Q(1), Q(7, 2)),
                                (Q(1), Q(9), Q(101, 2)),
-                               (Q(1, 2), Q(1, 8), Q(1, 29)), (Q(1, 3), Q(1, 10**9))):
+                               (Q(1, 2), Q(1, 8), Q(1, 29)),
+                               (Q(1, 2), Q(1, 3), Q(1, 10**9))):
         if m > H:
             continue
         ell, K, w = m*d*d, 16*(1+H), one/(32*(1+H))
         B = 8
         while B < 1024*K/ell:
             B *= 2
-        eps = p/4*(ell*w/(512*B))**2
+        eps = p/2*(ell*w/(16*B))**2
+        delta = 2*eps-eps**2
         check("angular contraction margins", 4*H/K+one/B < Q(1, 2))
-        check("angular contraction margins", 4*ell/512+16*K/B < ell/2)
-        check("angular contraction margins", 0 < eps < Q(1, 2))
+        check("angular contraction margins", 4*ell/16+16*K/B <= 17*ell/64 < ell/2)
+        check("angular contraction margins", 0 < delta/2 < eps < Q(1, 1000))
         check("angular contraction margins", 16*H*w < 1)
-        check("angular contraction margins", 2*eps/p <= (ell*w/(512*B))**2)
-        check("angular contraction margins", (1-p)+p*(1-eps)**2 <= 1-p*eps)
+        check("angular contraction margins", 2*eps/p == (ell*w/(16*B))**2)
+        check("angular contraction margins", (1-p)+p*(1-eps)**2 == 1-p*delta < 1)
         # On an interval of length 1, even a displacement of 1/16
         # at both ends leaves the outer children well separated.
         check("interval subdivision", 1-2*one/B-Q(1, 8) > d)
@@ -152,6 +175,7 @@ def tree_checks():
             h = Q(3, 2*B**n)/w
             omega = one/(h*B**n)
             check("complementary scales", w/B < omega <= w < omega*B)
+            check("angular contraction margins", 2*eps/p < (ell*omega/16)**2)
             for i in range(n+1):
                 r, s = Q(1, B**i), Q(1, B**(n-i))
                 check("complementary scales", r*s/h == omega)
@@ -293,30 +317,41 @@ def exponent_checks():
         C0 = (1+slack)/k
         kp = (1/C0+k)/2
         PplusG = (1-a)*k*b
+        growth = C0*max(0, PplusG)
         check("time budget", 1/k < C0 < 2/k and kp < k and C0*kp > 1)
-        check("pressure budget", b-C0*PplusG == (a-slack+a*slack)*b > 0)
-        check("outer remainder", 4-Q(1, 2)-C0*PplusG > 0)
+        check("pressure budget", b-growth == min(1, a-slack+a*slack)*b > 0)
+        check("outer remainder", 4-Q(1, 2)-growth > 0)
+
+
+def eta(q, alpha, growth):
+    zeta = min(1/(2*q), 1/(4*(1+growth)))
+    return alpha*q*zeta/3
 
 
 def exterior_checks():
     # q is q_-, alpha is the ball exponent, M bounds positive growth.
     for q, alpha, M, f in product((Q(1, 10), Q(1), Q(31, 3)),
-                                   (Q(1), Q(1, 7), Q(1, 2**70)),
+                                   (Q(1, 3), Q(1, 7), Q(1, 2**70)),
                                    (Q(0), Q(1, 2), Q(10**4)),
                                    (Q(1, 8), Q(4, 5), Q(9999, 10000))):
         zeta = min(1/(2*q), 1/(4*(1+M)))
-        e = alpha*q*zeta/64
-        b0 = alpha/1000
-        pg = f*q*b0
+        e = eta(q, alpha, M)
+        # Use the upper bound for b_0 to test even the limiting margins.
+        cap = alpha/1000
+        pg = f*q*cap
         C0 = (1+(1-f)/2)/q
         b1 = C0*pg
-        check("outer exponents", 1/q < C0 < 2/q and b1 < b0)
-        check("outer exponents", 0 < e <= alpha/128 and M*zeta <= Q(1, 4))
-        check("outer exponents", alpha/8-2*b1 > 2*e)
-        check("outer exponents", Q(1, 4)-b1 > 2*e)
+        check("outer exponents", 1/q < C0 < 2/q and b1 < cap)
+        check("outer exponents", 0 < e <= alpha/6 and M*zeta <= Q(1, 4))
+        check("outer exponents", alpha/2-2*b1 > e)
+        check("outer exponents", Q(1, 4) > e)
+        check("outer exponents", (Q(3, 8)-Q(1, 1000))*alpha*q*zeta > e)
         for t in (zeta, (zeta+C0)/2, C0):
-            check("row exponents", 1-q*t/4 > Q(1, 2))
-            check("row exponents", (alpha*q/16-pg)*t > 2*e)
+            # At window time t log(1/h), the angular cutoff is of order h^u.
+            u = min(3*q*t/4, Q(1))
+            check("row exponents", 1+(alpha-1)*u >= alpha*u)
+            check("row exponents", (3*alpha*q/8-pg)*t > e)
+            check("row exponents", alpha/2-pg*t > e)
         # Match the exponent from the scalar restriction to generator energy.
         sigma = Q(1, 2)-e
         check("wave exponents", 2-Q(3, 2)+e == 1-sigma)
@@ -335,9 +370,28 @@ def exterior_checks():
             check("generator elimination", mm(wave, v) == add(mm(zI, g), mm(Delta, f)))
 
 
+def interpolation_checks():
+    # Numerical choices of lines only. No spectrum or projection is computed.
+    for q, alpha, edge, fraction, slack in product(
+            (Q(1, 11), Q(3)), (Q(1, 3), Q(1, 10**6)),
+            (Q(1, 10), Q(10)), (Q(1, 5), Q(999, 1000)),
+            (Q(1, 100), Q(1, 10**8))):
+        d = fraction*edge
+        sigma_star = Q(1, 2)-eta(q, alpha, edge)  # min a = 0
+        s = sigma_star*d/edge+slack
+        for dprime in (d, (d+edge)/2):
+            r = (max(dprime, sigma_star*d/s)+edge)/2
+            theta = d/r
+            check("interpolation", d <= dprime < r < edge)
+            check("interpolation", eta(q, alpha, r) >= eta(q, alpha, edge))
+            check("interpolation", 0 < theta < 1 and theta*r == d)
+            check("interpolation", sigma_star*d/edge < theta*sigma_star < s)
+
+
 def main():
-    for tests in (pencil_checks, transport_checks, contact_checks, tree_checks,
-                  matrix_checks, exponent_checks, exterior_checks):
+    for tests in (comparison_checks, pencil_checks, transport_checks, contact_checks,
+                  tree_checks, matrix_checks, exponent_checks, exterior_checks,
+                  interpolation_checks):
         tests()
     for name, n in sorted(counts.items()):
         print(f"PASS  {n:6d}  {name}")

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint using the preferred citation below."
 type: dataset
 title: "Damped wave essential spectral gaps beyond the topological pressure line on negatively curved surfaces"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/fixed-surface-damped-wave-essential-gap-beyond-topological-pressure"
 authors:
